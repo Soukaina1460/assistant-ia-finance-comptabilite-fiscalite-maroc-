@@ -40,16 +40,16 @@ def answer_question(question):
             f"[{c['filename']}, page {c['page']}, catégorie {c['category']}]\n{c['content']}"
             for c in context_chunks
         )
-    api_key = os.getenv("OPENROUTER_API_KEY")
+    api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
-        raise ValueError("OPENROUTER_API_KEY absente du fichier .env.")
+        raise ValueError("GROQ_API_KEY absente des paramètres Secrets de Streamlit.")
     client = OpenAI(
-        base_url="https://openrouter.ai/api/v1",
+        base_url="https://api.groq.com/openai/v1",
         api_key=api_key,
         default_headers={"HTTP-Referer":"http://localhost:8501","X-Title":"Assistant Finance Comptabilite Fiscalite"}
     )
     completion = client.chat.completions.create(
-        model=OPENROUTER_MODEL,
+        model="openai/gpt-oss-20b",
         messages=[
             {"role":"system","content":SYSTEM_PROMPT},
             {"role":"user","content":f"Question : {question}\n\nExtraits documentaires :\n{context}"}
